@@ -235,6 +235,7 @@
                 <label id="labelEtd" for="etdInput">ETD CMB</label>
                 <select id="statusEtd" onchange="updateLabel('etd'); reGenerateSummary()">
                     <option value="ETD">ETD</option>
+                    <option value="ETC">ETC</option>
                     <option value="SAILED">SAILED</option>
                 </select>
                 <input type="text" id="etdInput" value="" placeholder="DD.MM HHMM">
@@ -472,11 +473,13 @@
             const vslName = fileName.replace(/\.(xlsx|xls|csv)/i, '').trim().toUpperCase();
 
             if (fileName.toUpperCase().includes('MELISSA')) {
-                vesselInfo = { MV: 'MV. MELISSA', V: 'V.116S', ID: 'MLS116SJ' };
+                vesselInfo = { MV: 'MV. MELISSA', V: 'V.122S', ID: 'MLS122SJ' };
             } else if (fileName.toUpperCase().includes('GALEENA') || fileName.toUpperCase().includes('GALENA')) {
-                vesselInfo = { MV: 'MV. MSS GALENA', V: 'V.G086W', ID: 'MSSLG086WJ' };
+                vesselInfo = { MV: 'MV. MSS GALENA', V: 'V.G093W', ID: 'MSSLG093WJ' };
             } else if (fileName.toUpperCase().includes('GRAPHENE')) {
-                vesselInfo = { MV: 'MV. MSS GRAPHENE', V: 'V. 080W', ID: 'MSGR080WJ' };
+                vesselInfo = { MV: 'MV. MSS GRAPHENE', V: 'V. 087W', ID: 'MSGR087WJ' };
+            } else if (fileName.toUpperCase().includes('CELESTIA')) {
+                vesselInfo = { MV: 'MV. CELESTIA', V: 'V. 2521W', ID: 'CLT2521WJ' };
             } else {
                 vesselInfo = { MV: `MV. ${vslName}`, V: 'V.UNKNOWN', ID: 'UNKNOWNID' };
             }
